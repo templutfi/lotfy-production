@@ -1,14 +1,17 @@
 {
-// custom package: prices live in the data-price attributes in index.html; 1% off per extra video, 10% from 11 videos
+// custom package: BASE for the first minute, STEP for every extra 30 seconds; 1% off per extra video, 10% from 11 videos
+const BASE=75,STEP=25,LONGEST=18;let extra=0;
 const own=document.querySelector('#own'),ask=document.querySelector('#ask'),many=own.elements.many,sum=document.querySelector('#sum'),how=document.querySelector('#how');
 const usd=v=>'$'+v.toLocaleString('en-US',{minimumFractionDigits:v%1?2:0});
 const price=()=>{
-  const n=Math.min(99,Math.max(1,Math.round(+many.value)||1)),off=Math.min(n-1,10),each=+own.querySelector('[name=len]:checked').dataset.price,total=Math.round(each*n*(100-off))/100,videos=n+(n>1?' videos':' video');
+  const n=Math.min(99,Math.max(1,Math.round(+many.value)||1)),off=Math.min(n-1,10),each=BASE+STEP*extra,m=1+Math.floor(extra/2),long='Up to '+m+(extra%2?':30':'')+' min',total=Math.round(each*n*(100-off))/100,videos=n+(n>1?' videos':' video');
+  document.querySelector('#len').textContent=long;own.querySelector('[data-len="-1"]').disabled=!extra;own.querySelector('[data-len="1"]').disabled=extra>=LONGEST;
   sum.textContent=usd(total);how.textContent=videos+(off?`, ${off}% off (was ${usd(each*n)})`:'');
-  ask.href='https://wa.me/201090884361?text='+encodeURIComponent(`Hi Lutfy, I'd like a custom package.\nVideo length: ${own.elements.len.value}\nHow many: ${videos}\nPrice on your site: ${usd(total)}${off?` (${off}% off)`:''}`);
+  ask.href='https://wa.me/201090884361?text='+encodeURIComponent(`Hi Lutfy, I'd like a custom package.\nVideo length: ${long}\nHow many: ${videos}\nPrice on your site: ${usd(total)}${off?` (${off}% off)`:''}`);
   own.querySelector('[data-by="-1"]').disabled=n<=1;return n;
 };
 own.addEventListener('input',price);own.addEventListener('submit',e=>e.preventDefault());many.addEventListener('change',()=>{many.value=price()});
+own.querySelectorAll('[data-len]').forEach(b=>b.onclick=()=>{extra=Math.min(LONGEST,Math.max(0,extra+ +b.dataset.len));price()});
 own.querySelectorAll('[data-by]').forEach(b=>b.onclick=()=>{many.value=Math.min(99,Math.max(1,price()+ +b.dataset.by));price()});
 price();
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,head=document.querySelector('header'),bar=document.querySelector('.bar'),hero=document.querySelector('.hero');
