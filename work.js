@@ -1,18 +1,5 @@
 const WORK=[
  {
-  "id": "arab-geniuses",
-  "title": "Arab Geniuses",
-  "text": "Portrait storytelling with archive photos, paper textures and Arabic captions.",
-  "items": [
-   {
-    "file": "suad-al-amiry",
-    "name": "الدكتورة سعاد العامري",
-    "by": "Dr. Suad Al Amiry",
-    "sec": 93
-   }
-  ]
- },
- {
   "id": "green-screen",
   "title": "Green Screen",
   "text": "Clean keys, matched light and backgrounds that move with the script.",
@@ -21,7 +8,8 @@ const WORK=[
     "file": "greatness-of-the-universe",
     "name": "البعد الإنساني في عظمة الكون",
     "by": "The human side of the universe",
-    "sec": 79
+    "sec": 79,
+    "job": "elux"
    },
    {
     "file": "adnoc-story",
@@ -33,19 +21,22 @@ const WORK=[
     "file": "cost-of-climate-action",
     "name": "The cost of climate action",
     "by": "MajdTalks",
-    "sec": 59
+    "sec": 59,
+    "job": "elux"
    },
    {
     "file": "what-we-own",
     "name": "What do we really own?",
     "by": "",
-    "sec": 89
+    "sec": 89,
+    "job": "elux"
    },
    {
     "file": "carbon-label",
     "name": "A product's carbon label",
     "by": "MajdTalks",
-    "sec": 60
+    "sec": 60,
+    "job": "elux"
    },
    {
     "file": "letter-to-the-martyrs",
@@ -56,15 +47,53 @@ const WORK=[
   ]
  },
  {
-  "id": "motion-graphics",
-  "title": "Motion Graphics",
-  "text": "Type, shape and product animation, built from scratch and timed to the voice.",
+  "id": "talking-head",
+  "title": "Talking Head",
+  "text": "Fast pacing, kinetic captions and visuals that keep a single speaker interesting.",
   "items": [
    {
-    "file": "food-show-2025",
-    "name": "The Food Show 2025",
-    "by": "Event ad",
-    "sec": 126
+    "file": "founders-4-steps",
+    "name": "4 steps for founders",
+    "by": "",
+    "sec": 50
+   },
+   {
+    "file": "tesla-stock",
+    "name": "Tesla stock explained",
+    "by": "",
+    "sec": 83
+   },
+   {
+    "file": "cocobites",
+    "name": "Cocobites",
+    "by": "Product story",
+    "sec": 106
+   },
+   {
+    "file": "suad-al-amiry",
+    "name": "الدكتورة سعاد العامري",
+    "by": "Dr. Suad Al Amiry · Arab Geniuses",
+    "sec": 93,
+    "job": "elux"
+   },
+   {
+    "file": "hyundai-palisade",
+    "name": "Hyundai Palisade",
+    "by": "Car review",
+    "sec": 115,
+    "job": "elux"
+   },
+   {
+    "file": "the-hub-by-adnoc",
+    "name": "The Hub by ADNOC",
+    "by": "",
+    "sec": 90
+   },
+   {
+    "file": "damac-ramadan",
+    "name": "Damac Ramadan offer",
+    "by": "",
+    "sec": 57
    }
   ]
  },
@@ -77,31 +106,36 @@ const WORK=[
     "file": "after-the-earthquake",
     "name": "After the earthquake",
     "by": "",
-    "sec": 54
+    "sec": 54,
+    "job": "nma"
    },
    {
     "file": "after-the-flood",
     "name": "Behind every box is a family",
     "by": "",
-    "sec": 54
+    "sec": 54,
+    "job": "nma"
    },
    {
     "file": "blood-banks",
     "name": "بنوك الدم في الإمارات",
     "by": "Blood banks in the UAE",
-    "sec": 70
+    "sec": 70,
+    "job": "nma"
    },
    {
     "file": "the-elderly",
     "name": "كبار السن",
     "by": "Caring for the elderly",
-    "sec": 62
+    "sec": 62,
+    "job": "nma"
    },
    {
     "file": "palestinians-and-emiratis",
     "name": "العلاقة بين الفلسطينيين والإماراتيين",
     "by": "Palestinians and Emiratis",
-    "sec": 59
+    "sec": 59,
+    "job": "nma"
    }
   ]
  },
@@ -133,49 +167,6 @@ const WORK=[
     "name": "The L-Angle profile",
     "by": "Interior finishing",
     "sec": 42
-   }
-  ]
- },
- {
-  "id": "talking-head",
-  "title": "Talking Head",
-  "text": "Fast pacing, kinetic captions and visuals that keep a single speaker interesting.",
-  "items": [
-   {
-    "file": "founders-4-steps",
-    "name": "4 steps for founders",
-    "by": "",
-    "sec": 50
-   },
-   {
-    "file": "tesla-stock",
-    "name": "Tesla stock explained",
-    "by": "",
-    "sec": 83
-   },
-   {
-    "file": "cocobites",
-    "name": "Cocobites",
-    "by": "Product story",
-    "sec": 106
-   },
-   {
-    "file": "hyundai-palisade",
-    "name": "Hyundai Palisade",
-    "by": "Car review",
-    "sec": 115
-   },
-   {
-    "file": "the-hub-by-adnoc",
-    "name": "The Hub by ADNOC",
-    "by": "",
-    "sec": 90
-   },
-   {
-    "file": "damac-ramadan",
-    "name": "Damac Ramadan offer",
-    "by": "",
-    "sec": 57
    }
   ]
  }
