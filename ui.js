@@ -10,7 +10,7 @@ const price=()=>{
   // Premium: $150 a video, up to 3 minutes, 10% off above 10 videos. Only mentioned when it isn't dearer.
   const premium=150*n*(n>10?.9:1),better=extra>0&&extra<=4&&premium<=total,tip=document.querySelector('#tip');
   if(better!==(tip.childElementCount>0))tip.innerHTML=better?'<span>Premium covers up to 3 minutes for $150 per video, with motion graphics and VFX included.</span> <a href="#premium">See Premium</a>':'';
-  ask.href='https://wa.me/201090884361?text='+encodeURIComponent(`Hi Lutfy, I'd like a custom package.\nVideo length: ${long}\nHow many: ${videos}\nPrice on your site: ${usd(total)}${off?` (${off}% off)`:''}`);
+  ask.href='https://wa.me/201090884361?text='+encodeURIComponent(`I would like to work together\nPackage: custom\nVideo length: ${long}\nHow many: ${videos}\nPrice on your site: ${usd(total)}${off?` (${off}% off)`:''}`);
   own.querySelector('[data-by="-1"]').disabled=n<=1;return n;
 };
 own.addEventListener('input',price);own.addEventListener('submit',e=>e.preventDefault());many.addEventListener('change',()=>{many.value=price()});
