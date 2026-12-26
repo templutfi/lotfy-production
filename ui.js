@@ -1,4 +1,8 @@
 {
+const own=document.querySelector('#own'),ask=document.querySelector('#ask');
+const write=()=>{const d=new FormData(own),need=d.getAll('need');
+  ask.href='https://wa.me/201090884361?text='+encodeURIComponent(`Hi Lutfy, I'd like a custom package.\nVideo length: ${d.get('len')}\nHow many: ${d.get('many')}`+(need.length?`\nWhat I need: ${need.join(', ')}`:''))};
+own.addEventListener('change',write);own.addEventListener('submit',e=>e.preventDefault());write();
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,head=document.querySelector('header'),bar=document.querySelector('.bar'),hero=document.querySelector('.hero');
 const roll=()=>{head.classList.toggle('on',scrollY>30);bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)||0})`};
 addEventListener('scroll',roll,{passive:true});roll();

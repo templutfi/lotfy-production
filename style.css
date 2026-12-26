@@ -75,7 +75,7 @@ dialog svg{width:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-lineca
 h3{margin:0;font-size:24px;line-height:1.2}
 .jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
 .job{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 24px;align-items:center;padding:clamp(18px,2.2vw,30px);border-radius:24px;background:linear-gradient(150deg,#ffffff1f,#ffffff08 45%),#0b2040d9;box-shadow:inset 0 1px 0 #ffffff30,inset 0 0 0 1px #ffffff14}
-.job p{color:var(--soft)}.job .now{color:var(--ice);font-size:15px;font-weight:600}.job .now::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--sky);animation:beat 2s infinite}
+.job p{color:var(--soft)}.job .years{color:var(--ice);font-size:15px;font-weight:600}.job .now{color:var(--ice);font-size:15px;font-weight:600}.job .now::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:var(--sky);animation:beat 2s infinite}
 .logo{display:grid;place-items:center;width:128px;aspect-ratio:1.25;padding:16px;border-radius:16px;background:#fff}.logo img{max-width:100%;max-height:70px}
 .clips{grid-column:1/-1;display:flex;gap:8px}
 .clips button{flex:1;height:clamp(96px,10.5vw,152px);padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--deep);cursor:pointer;transition:transform .4s var(--ease)}.clips button:hover{transform:translateY(-5px)}.clips img{display:block;width:100%;height:100%;object-fit:cover}
@@ -90,19 +90,26 @@ h3{margin:0;font-size:24px;line-height:1.2}
 .pack p{color:#d3deee;margin-top:8px}.pack.best p,.pack.best li{color:#fff}.pack .cost{margin-top:20px}.cost b{font:400 clamp(72px,7vw,104px)/.9 "Bebas Neue",Impact,sans-serif;color:var(--ink);margin-right:6px}.pack .len{font-weight:600;color:var(--ink)}
 .pack ul{list-style:none;margin:22px 0 28px;padding:0;color:#d3deee}.pack li{position:relative;padding:6px 0 6px 24px}.pack li::before{content:"";position:absolute;left:2px;top:14px;border-left:9px solid var(--ice);border-block:5.5px solid transparent}
 .pack .btn{margin-top:auto;justify-content:center}
+.own{margin-top:clamp(14px,1.8vw,26px);display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,4vw,64px)}.own .intro,.own fieldset:last-of-type{grid-column:1/-1}
+.own fieldset{border:0;margin:0;padding:0;min-width:0}.own legend{padding:0;font-weight:600;margin-bottom:12px}.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative;cursor:pointer}.chips input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:0 18px;border-radius:99px;border:1px solid #ffffff40;color:#d3deee;transition:background .25s,color .25s,border-color .25s}.chips label:hover span{background:#ffffff14}
+.chips input:checked+span{background:var(--ice);border-color:var(--ice);color:#07142a;font-weight:600}.chips input:focus-visible+span{outline:2px solid var(--sky);outline-offset:3px}
+.own .btn{justify-self:start;margin-top:4px}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin:0}.facts dt{font:400 clamp(52px,6vw,84px)/1 "Bebas Neue",Impact,sans-serif;color:var(--ice)}.facts dd{margin:6px 0 0;color:var(--soft);max-width:22em}
 
 .space{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .net{will-change:transform;position:absolute;inset:-96px 0 0;background:linear-gradient(#8ec5ff08 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,#8ec5ff08 1px,transparent 1px) 0 0/96px 96px;animation:net 14s linear infinite}
 .ray{will-change:transform;position:absolute;left:var(--l);top:-180px;width:1px;height:180px;background:linear-gradient(transparent,#4da8ffcc);animation:ray var(--t) var(--d,0s) linear infinite}
-.pane{position:absolute;width:var(--w);opacity:.8}
+/* glass icons stay in the side margins: near the screen edge when there is room, tucked past the edge when there isn't */
+.pane{position:absolute;width:var(--w);opacity:.8;--in:max(calc(var(--w)*-.5),calc((50vw - 620px - var(--w))*.2))}.pane.l{left:var(--in)}.pane.r{right:var(--in)}
 .pane u{display:block;position:relative;overflow:hidden;aspect-ratio:100/102;background:url(play-glass.svg) center/100% 100%;-webkit-mask:url(play-mask.svg) center/100% 100%;mask:url(play-mask.svg) center/100% 100%;will-change:transform;animation:drift var(--t) var(--d,0s) ease-in-out infinite}
 .pane u::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,#a9d6ff2e 48%,transparent 60%);will-change:transform;animation:sheen 9s var(--d,0s) linear infinite}
 @keyframes net{to{transform:translateY(96px)}}@keyframes ray{to{transform:translateY(calc(100vh + 200px))}}@keyframes sheen{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
 @keyframes drift{0%,100%{transform:perspective(700px) rotate(var(--r)) rotateY(-22deg)}50%{transform:perspective(700px) translateY(-34px) rotate(calc(var(--r)*-.4)) rotateY(24deg)}}@keyframes beat{0%{box-shadow:0 0 0 0 #4da8ff99}100%{box-shadow:0 0 0 12px #4da8ff00}}
 @keyframes up{from{transform:translateY(105%)}}@keyframes in{from{opacity:0}}@keyframes open{from{clip-path:inset(50% 0 50% 0 round 28px);scale:1.08}to{clip-path:inset(0 round 28px)}}@keyframes pop{from{transform:scale(.94);opacity:0}}@keyframes slide{to{transform:translateX(-50%)}}
 @media(max-width:820px){
-nav a:not(.keep){display:none}.hero{padding-top:92px}.hero .wrap{grid-template-columns:1fr;gap:26px}.face{order:-1;width:min(100%,46svh);margin-inline:auto}.me{aspect-ratio:1}.tools li:nth-child(1),.tools li:nth-child(3){left:3%!important}.tools li:nth-child(2),.tools li:nth-child(4){right:3%!important}.jobs,.packs,.facts,.facts{grid-template-columns:1fr}.pane:nth-of-type(even){display:none}.logo{width:100px;padding:12px}nav{gap:18px}.clips{overflow-x:auto}.clips button{flex:0 0 84px;height:149px}.top{grid-template-columns:1fr}
+nav a:not(.keep){display:none}.hero{padding-top:92px}.hero .wrap{grid-template-columns:1fr;gap:26px}.face{order:-1;width:min(100%,46svh);margin-inline:auto}.me{aspect-ratio:1}.tools li:nth-child(1),.tools li:nth-child(3){left:3%!important}.tools li:nth-child(2),.tools li:nth-child(4){right:3%!important}.jobs,.packs,.facts,.facts{grid-template-columns:1fr}.pane:nth-of-type(even){display:none}.pane{--w:84px!important;--in:-46px}.own{grid-template-columns:minmax(0,1fr)}.own .btn{justify-self:stretch}.logo{width:100px;padding:12px}nav{gap:18px}.clips{overflow-x:auto}.clips button{flex:0 0 84px;height:149px}.top{grid-template-columns:1fr}
 .grid,.grid.few{grid-template-columns:repeat(2,minmax(0,1fr))}.name{font-size:15px}
 dialog[open]{grid-template:minmax(0,1fr) auto auto/1fr 1fr;padding:14px}dialog video{grid-area:1/1/2/3;max-height:calc(100dvh - 170px)}#cap{grid-area:2/1/3/3}#prev{grid-area:3/1;justify-self:end;margin-top:10px}#next{grid-area:3/2;justify-self:start;margin-top:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.reel{overflow-x:auto}}
