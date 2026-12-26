@@ -52,8 +52,9 @@ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,n
 gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);
 const at=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,2,gl.FLOAT,false,0,0);
 const U=Object.fromEntries(['R','P','S','C','F','A','T','B'].map(k=>[k,gl.getUniformLocation(pr,k)]));
-const an=gl.getExtension('EXT_texture_filter_anisotropic');let inked=false;
-const paint=()=>{if(inked)return;inked=true;[note(false),note(true)].forEach((img,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(an)gl.texParameteri(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8)});gl.uniform1i(U.T,0);gl.uniform1i(U.B,1)};
+const an=gl.getExtension('EXT_texture_filter_anisotropic');let inked=0;
+const ink1=()=>{const i=inked++;gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,note(i===1));gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);if(an)gl.texParameteri(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,8);gl.uniform1i(i?U.B:U.T,i)};
+const paint=()=>{while(inked<2)ink1()};
 gl.enable(gl.DEPTH_TEST);
 const size=()=>{const r=Math.min(devicePixelRatio,2);cv.width=innerWidth*r;cv.height=innerHeight*r;gl.viewport(0,0,cv.width,cv.height)};
 addEventListener('resize',size);
@@ -80,7 +81,10 @@ const frame=now=>{
   });
   if(bills.length)requestAnimationFrame(frame);else{on=false;cv.style.display='none'}
 };
-new IntersectionObserver(([e],o)=>{if(e.isIntersecting){(window.requestIdleCallback||setTimeout)(paint);o.disconnect()}},{rootMargin:'150% 0px'}).observe(pick);
+// draw the two sides of the note, and warm up the shader, while the page is idle
+const idle=f=>window.requestIdleCallback?requestIdleCallback(f,{timeout:4000}):setTimeout(f,300);
+const warm=()=>{if(inked<2){ink1();idle(warm)}else if(!on){size();gl.uniform1f(U.A,1);gl.uniform1f(U.S,0);gl.uniform3f(U.P,0,0,0);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0)}};
+if(document.readyState==='complete')idle(warm);else addEventListener('load',()=>idle(warm));
 new IntersectionObserver(([e])=>{if(e.isIntersecting)drop()},{threshold:.6}).observe(pick);
 }
 }
