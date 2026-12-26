@@ -95,10 +95,10 @@ h3{margin:0;font-size:24px;line-height:1.2}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;margin:0}.facts dt{font:400 clamp(52px,6vw,84px)/1 "Bebas Neue",Impact,sans-serif;color:var(--ice)}.facts dd{margin:6px 0 0;color:var(--soft);max-width:22em}
 
 .space{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-.net{will-change:transform;position:absolute;inset:-96px 0 0;background:linear-gradient(#8ec5ff12 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,#8ec5ff12 1px,transparent 1px) 0 0/96px 96px;animation:net 14s linear infinite}
+.net{will-change:transform;position:absolute;inset:-96px 0 0;background:linear-gradient(#8ec5ff08 1px,transparent 1px) 0 0/96px 96px,linear-gradient(90deg,#8ec5ff08 1px,transparent 1px) 0 0/96px 96px;animation:net 14s linear infinite}
 .ray{will-change:transform;position:absolute;left:var(--l);top:-180px;width:1px;height:180px;background:linear-gradient(transparent,#4da8ffcc);animation:ray var(--t) var(--d,0s) linear infinite}
 .pane{position:absolute;width:var(--w);opacity:.8}
-.pane u{display:block;aspect-ratio:9/16;border-radius:20px;border:1px solid #a9d6ff30;overflow:hidden;position:relative;will-change:transform;background:linear-gradient(160deg,#a9d6ff24,#1668c90d 60%,#a9d6ff14);box-shadow:inset 1px 1px 0 #ffffff33,inset 0 -40px 60px -40px #4da8ff40;animation:drift var(--t) var(--d,0s) ease-in-out infinite}
+.pane u{display:block;position:relative;overflow:hidden;aspect-ratio:100/102;background:url(play-glass.svg) center/100% 100%;-webkit-mask:url(play-mask.svg) center/100% 100%;mask:url(play-mask.svg) center/100% 100%;will-change:transform;animation:drift var(--t) var(--d,0s) ease-in-out infinite}
 .pane u::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,#a9d6ff2e 48%,transparent 60%);will-change:transform;animation:sheen 9s var(--d,0s) linear infinite}
 @keyframes net{to{transform:translateY(96px)}}@keyframes ray{to{transform:translateY(calc(100vh + 200px))}}@keyframes sheen{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
 @keyframes drift{0%,100%{transform:perspective(700px) rotate(var(--r)) rotateY(-22deg)}50%{transform:perspective(700px) translateY(-34px) rotate(calc(var(--r)*-.4)) rotateY(24deg)}}@keyframes beat{0%{box-shadow:0 0 0 0 #4da8ff99}100%{box-shadow:0 0 0 12px #4da8ff00}}
