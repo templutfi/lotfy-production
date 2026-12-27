@@ -1,6 +1,6 @@
 # Lutfy Production
 
-Video editing portfolio: https://templutfi.github.io/lotfy-production/
+Video editing portfolio: https://lutfyproduction.com/
 
 - `work.js`: sections, titles and video order
 - `index.html`: all text, including packages and prices
